@@ -1,0 +1,31 @@
+﻿@page "/estado-sistema"
+
+@if (CodigoEstado == 200)
+{
+    <div class="alert alert-success">
+        <strong>200</strong> — Sistema Operacional
+    </div>
+}
+else if (CodigoEstado == 404)
+{
+    <div class="alert alert-warning">
+        <strong>404</strong> — Recurso No Encontrado
+    </div>
+}
+else if (CodigoEstado == 500)
+{
+    <div class="alert alert-danger">
+        <strong>500</strong> — Error Interno del Servidor
+    </div>
+}
+else
+{
+    <div class="alert alert-dark">
+        <strong>@CodigoEstado</strong> — Estado Desconocido
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int CodigoEstado { get; set; }
+}
